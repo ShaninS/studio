@@ -4,6 +4,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription }
 import { Progress } from "@/components/ui/progress";
 import { MoreVertical } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../ui/dropdown-menu";
+import { GoalDetailsDialog } from "./goal-details-dialog";
 
 interface GoalCardProps {
     goal: Goal;
@@ -43,7 +44,9 @@ export function GoalCard({ goal }: GoalCardProps) {
                 </div>
             </CardContent>
             <CardFooter>
-                 <Button variant="outline" size="sm" className="w-full">View Details</Button>
+                 <GoalDetailsDialog goal={goal}>
+                    <Button variant="outline" size="sm" className="w-full">View Details</Button>
+                 </GoalDetailsDialog>
             </CardFooter>
         </Card>
     );
