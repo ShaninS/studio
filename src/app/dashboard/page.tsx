@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState } from "react";
 import { AppLayout } from "@/components/app-layout";
 import { UserStats } from "@/components/dashboard/user-stats";
 import { MotivationCard } from "@/components/dashboard/motivation-card";
@@ -5,8 +9,15 @@ import { GoalsList } from "@/components/dashboard/goals-list";
 import { AddGoalDialog } from "@/components/dashboard/add-goal-dialog";
 import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
+import { goals as initialGoals, type Goal } from "@/lib/data";
 
 export default function DashboardPage() {
+  const [goals, setGoals] = useState<Goal[]>(initialGoals);
+
+  const handleGoalAdded = (newGoal: Goal) => {
+    setGoals(prev => [...prev, newGoal]);
+  };
+
   return (
     <AppLayout>
       <div className="flex flex-col gap-6">
@@ -15,7 +26,7 @@ export default function DashboardPage() {
             <h1 className="text-2xl font-bold font-headline">Dashboard</h1>
             <p className="text-muted-foreground">Welcome back! Here's your savings overview.</p>
           </div>
-          <AddGoalDialog>
+          <AddGoalDialog onGoalAdded={handleGoalAdded}>
             <Button>
               <PlusCircle className="mr-2 h-4 w-4" />
               Add New Goal
@@ -28,7 +39,7 @@ export default function DashboardPage() {
           <MotivationCard />
         </div>
         
-        <GoalsList />
+        <GoalsList goals={goals} />
       </div>
     </AppLayout>
   );

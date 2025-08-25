@@ -1,18 +1,15 @@
+
 'use client';
 
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { GoalCard } from "./goal-card";
-import { goals as initialGoals, type Goal } from "@/lib/data";
-import { AddGoalDialog } from "./add-goal-dialog";
+import { type Goal } from "@/lib/data";
 
-export function GoalsList() {
-    const [goals, setGoals] = useState<Goal[]>(initialGoals);
+interface GoalsListProps {
+    goals: Goal[];
+}
 
-    const handleGoalAdded = (newGoal: Goal) => {
-        setGoals(prev => [...prev, newGoal]);
-    };
-
+export function GoalsList({ goals }: GoalsListProps) {
     return (
         <Card>
             <CardHeader>
@@ -26,7 +23,6 @@ export function GoalsList() {
                     ))}
                 </div>
             </CardContent>
-            <AddGoalDialog onGoalAdded={handleGoalAdded} />
         </Card>
     );
 }
