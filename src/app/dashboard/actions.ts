@@ -12,11 +12,9 @@ export async function getDailyMotivation(input: DailyMotivationInput): Promise<{
         motivationalQuote: "Every penny saved is a step towards your goal. Keep going!",
         savingSuggestion: "Try saving an extra 10tk today. Small steps make a big difference!"
       };
-  } catch (error) {
-    console.error("Error fetching daily motivation:", error);
-    return {
-      motivationalQuote: "Even the longest journey starts with a single step. Keep saving!",
-      savingSuggestion: "Consistency is key. Try to save something, no matter how small."
-    };
+  } catch (e: any) {
+    console.error("Error fetching daily motivation:", e.message);
+    // Let's rethrow the error to be handled by the client
+    throw new Error('Failed to fetch daily motivation.');
   }
 }
