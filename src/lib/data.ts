@@ -44,4 +44,5 @@ export const user = {
     qrPayId: "ARAHMAN-EKTK-2024",
     coins: 4500,
     level: "Free User",
+    goals: goals,
 };
